@@ -11,6 +11,13 @@ test("Express API exposes health and protects user data routes", async () => {
   const baseUrl = `http://127.0.0.1:${address.port}`;
 
   try {
+    const rootResponse = await fetch(baseUrl);
+    assert.equal(rootResponse.status, 200);
+    const rootBody = await rootResponse.json() as { name?: unknown; status?: unknown; health?: unknown };
+    assert.equal(rootBody.name, "Jal Access API");
+    assert.equal(rootBody.status, "ok");
+    assert.equal(rootBody.health, "/api/health");
+
     const healthResponse = await fetch(`${baseUrl}/api/health`);
     assert.equal(healthResponse.status, 200);
     const healthBody = await healthResponse.json() as { status?: unknown };

@@ -43,7 +43,7 @@ From the project root, run the API in development:
 npm run dev:backend
 ```
 
-It listens on `http://localhost:4000`. `/health` is a liveness endpoint and `/api/health` reports whether optional integrations are configured.
+It listens on `http://localhost:4000`. The root `/` returns API information, `/health` is a liveness endpoint, and `/api/health` reports whether optional integrations are configured.
 
 ```powershell
 npm run build:backend
